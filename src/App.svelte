@@ -40,18 +40,6 @@
     }
   ]
 
-  const bulletPoints = [
-    'Sky-blue interface inspired by modern construction control desks',
-    'Data exports: annotated PDF, measurement Excel, ZIP backup/restore',
-    'Browser-first + offline copy + multi-layer measurement stacks'
-  ]
-
-  const metrics = [
-    { label: 'Active plan sets', value: '42', tag: 'today' },
-    { label: 'Layers monitored', value: '12', tag: 'maximum' },
-    { label: 'Exports generated', value: '278', tag: 'latest' }
-  ]
-
   let theme: 'light' | 'dark' = 'light'
   let donationButtonContainer: HTMLDivElement | null = null
   let widgetScriptAdded = false
@@ -125,46 +113,36 @@
 
 <div class="page-shell">
   <nav class="nav">
-    <div>
+    <div class="nav-brand">
       <p class="logo">EZTakeoff</p>
-      <p class="nav-sub">eztakeoff.site</p>
     </div>
-    <button class="theme-toggle" on:click={toggleTheme} aria-label="Toggle dark mode">
-      {theme === 'light' ? 'Night mode' : 'Day mode'}
-    </button>
+    <p></p>
+    <div class="nav-actions">
+      <a class="get-started" href="https://app.eztakeoff.site">Get Started</a>
+      <button class="theme-toggle" on:click={toggleTheme} aria-label="Toggle dark mode">
+        {#if theme === 'light'}
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.75 15.5a.75.75 0 0 1-.1.5 9.27 9.27 0 0 1-7.9 4.37A9.25 9.25 0 0 1 4.5 11.12a9.27 9.27 0 0 1 5.63-8.5.75.75 0 0 1 1 .87 7.5 7.5 0 0 0 9.38 9.38.75.75 0 0 1 1.24.63Z"/></svg>
+        {:else}
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" stroke="none"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+        {/if}
+      </button>
+    </div>
   </nav>
 
   <header class="hero">
     <div class="hero-content">
-      <p class="eyebrow">Construction-style takeoffs · Multi-layer sightlines</p>
-      <h1>Measure, annotate, export—without leaving your browser.</h1>
+      <h1>Completely free Takeoff software, no login required</h1>
       <p class="lead">
-        EZTakeoff lets estimators and field teams draw on plan sets, capture length/area/count per layer, and push clean exports
-        (PDF, Excel, ZIP) without a login. The cockpit at <a href="https://app.eztakeoff.site" class="link" target="_blank" rel="noreferrer">app.eztakeoff.site</a>
-        mirrors the landing for instant context.
+        EZTakeoff lets estimators and field teams draw on plan sets to create length/perimeter, and area estimations, as well as count measurements.
+        Quantities can be exported to excel format along with an annotated PDF. Projects can be saved to a zip file that contains everything and allows you to pick up right were you left off or share with a team member.
+        This tool makes it more affordable and easier than ever to get started making bids and sharing takeoffs with your team.
       </p>
       <div class="hero-actions">
-        <a class="primary" href="https://app.eztakeoff.site" target="_blank" rel="noreferrer">Open the app</a>
-        <a class="secondary" href="https://eztakeoff.site" target="_blank" rel="noreferrer">See the landing</a>
+        <a class="primary" href="https://app.eztakeoff.site">Open the app</a>
       </div>
-      <ul class="bullets">
-        {#each bulletPoints as point}
-          <li>{point}</li>
-        {/each}
-      </ul>
     </div>
     <div class="hero-panel">
-      <p class="panel-title">Live status</p>
-      <div class="metric-grid">
-        {#each metrics as metric}
-          <article class="metric-card">
-            <p class="metric-value">{metric.value}</p>
-            <p class="metric-label">{metric.label}</p>
-            <span class="metric-tag">{metric.tag}</span>
-          </article>
-        {/each}
-      </div>
-      <p class="panel-note">Every value auto-refreshes from the app dashboard.</p>
+      <img src="/eztakeoff-screenshot.png" alt="EZTakeoff application screenshot" class="hero-screenshot" />
     </div>
   </header>
 
@@ -180,33 +158,26 @@
 
   <section class="cta">
     <div>
-      <p class="eyebrow">Ready for the next project</p>
       <h2>Save your session, export your takeoff, and hand it off instantly.</h2>
       <p>
         EZTakeoff keeps your team aligned with the measurements you trust. Zip the plan state, keep it offline, and deliver
         annotated PDFs and Excel sheets without building another toolchain.
       </p>
     </div>
-    <a class="cta-link" href="https://app.eztakeoff.site" target="_blank" rel="noreferrer">
-      Launch the cockpit ↗
+    <a class="cta-link" href="https://app.eztakeoff.site">
+      Get Started ↗
     </a>
   </section>
 
-  <section class="donation">
+  <footer class="footer">
     <div>
-      <p class="eyebrow">Provided for free</p>
       <h2>EZTakeoff runs free, donations keep it healthy.</h2>
       <p>
-        No subscriptions, no account, always ready in the browser. If you find the tool valuable, a small donation
+        No subscriptions needed, no account, always ready in the browser. If you find the tool valuable, a small donation
         keeps the service updated and growing.
-        <a class="donation-link" href="https://www.buymeacoffee.com/ianharvey" target="_blank" rel="noreferrer">Visit my Buy Me a Coffee page</a>
       </p>
+      <a class="donation-link" href="https://www.buymeacoffee.com/ianharvey" target="_blank" rel="noreferrer">Visit my Buy Me a Coffee page</a>
     </div>
     <div class="donation-widget" bind:this={donationButtonContainer}></div>
-  </section>
-
-  <footer class="footer">
-    <p>Designed for eztakeoff.site · Built with Vite · Tailwind + Skeleton-style palette keeps the experience steady.</p>
-    <p class="footer-note">Fast takeoffs, free forever—no login, no paywall, just reliable browser-based measurement.</p>
   </footer>
 </div>
